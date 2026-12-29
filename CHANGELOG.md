@@ -1,5 +1,7 @@
 # 更新历史 / Changelog
 
+> ⚠️ 开发中的实验性项目：大部分工作由 AI 完成，未经过大量系统性测试。/ Experimental work in progress: mostly AI-generated, not extensively tested.
+
 OpenStarbound-HD 以"轮次（Round）"推进开发。以下为面向用户的里程碑摘要；完整工程记录见工作工程 HANDOFF 与各轮报告。
 OpenStarbound-HD is developed in numbered rounds. Below is a user-facing milestone summary; full engineering records live in the working project's HANDOFF and per-round reports.
 
@@ -30,8 +32,8 @@ OpenStarbound-HD is developed in numbered rounds. Below is a user-facing milesto
 | 15–22 | 覆盖率统计、增量队列、断点续跑；环境/战斗素材、FU 设备、武器、UI、中文兼容；专用动画帧规则 |
 | 23–26 | winHD 独立启动、OSBHD401 归档与按需读取；修复怪物血条、RT、X、Quickbar、说明与 UI 阴影 |
 | 27–32 | 整合 HUD 1.3、血条/能量/饥饿布局；锁定过滤、主手与制作、设备重扫、飞船临时文件失败保护 |
-| 33–38 | 世界更新与渲染分离：固定 60 Hz 模拟、相机与实体插值；收包/缓存锁/OpenGL/Lua/GPU 计时与战斗长帧诊断 |
-| 39–44 | 复用布局与 Lua 回调、有序后台保存、补步、VBO 复用、按需地形、天体加载与 GC 调度；修复航线/延迟爆炸/部分种族引用；补包与正式目录迁移、普通权限手柄备用路径、MetaGUI 兼容 |
+| 33–38 | 世界更新与渲染分离：固定 60 Hz 模拟、相机与实体插值；**高帧上限 30–480（默认 144，原版 60）**；收包/缓存锁/OpenGL/Lua/GPU 计时与战斗长帧诊断 |
+| 39–44 | 复用布局与 Lua 回调、有序后台保存、补步、VBO 复用、按需地形、天体加载与 GC 调度；**传送布局缓存（最近 3 份）与轨道贴图预取**；修复航线/延迟爆炸/部分种族引用；补包与正式目录迁移、普通权限手柄备用路径、MetaGUI 兼容 |
 | 45–46 | 中文手柄提示、窗口焦点与避让、红色锁定四角与深描边 |
 | 47–51 | 购买/出售/制作/调量/列表滚动/背包外放置/肩键切页/LB 扇区与横向双拨 |
 | 52–53 | 物品网格连移、传送器目的地、边缘跨窗与每窗位置记忆 |
@@ -51,8 +53,8 @@ OpenStarbound-HD is developed in numbered rounds. Below is a user-facing milesto
 | 15–22 | Coverage stats, incremental queue, resumable runs; environment/combat assets, FU devices, weapons, UI, Chinese compatibility; dedicated frame rules |
 | 23–26 | Standalone winHD launch, OSBHD401 archives with on-demand reads; monster health bars, RT, X, Quickbar, tooltips and UI shadow fixes |
 | 27–32 | HUD 1.3 integration, health/energy/hunger layout; lock filtering, main-hand & crafting, device rescan, ship temp-file failure protection |
-| 33–38 | Simulation/render split: fixed 60 Hz updates, camera & entity interpolation; packet/cache-lock/OpenGL/Lua/GPU timing and combat long-frame diagnostics |
-| 39–44 | Layout & Lua callback reuse, ordered background saves, catch-up steps, VBO reuse, on-demand terrain, celestial loading & GC scheduling; route/delayed-explosion/race-reference fixes; pack completion, official directory migration, non-admin gamepad fallback, MetaGUI compatibility |
+| 33–38 | Simulation/render split: fixed 60 Hz updates, camera & entity interpolation; **raised FPS cap 30–480 (default 144, vanilla 60)**; packet/cache-lock/OpenGL/Lua/GPU timing and combat long-frame diagnostics |
+| 39–44 | Layout & Lua callback reuse, ordered background saves, catch-up steps, VBO reuse, on-demand terrain, celestial loading & GC scheduling; **teleport layout cache (3 most recent) & orbital texture prefetch**; route/delayed-explosion/race-reference fixes; pack completion, official directory migration, non-admin gamepad fallback, MetaGUI compatibility |
 | 45–46 | Chinese controller prompts, window focus & avoidance, red lock corners with deep outline |
 | 47–51 | Buy/sell/craft/quantity/list scrolling/out-of-bag placement/shoulder page switching/LB sectors & horizontal dual-dial |
 | 52–53 | Item-grid multi-move, teleporter destinations, cross-window edges, per-window position memory |

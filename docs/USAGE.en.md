@@ -3,6 +3,8 @@
 Applicable build: R62 client (2026-12-29 release packages)
 Upstream project: [OpenStarbound/OpenStarbound](https://github.com/OpenStarbound/OpenStarbound)
 
+> ⚠️ **Experimental work in progress**: most code/textures/docs were generated or assisted by AI and have not been extensively tested. Back up your `Starbound/storage` saves before use; proceed at your own risk.
+
 ## Contents
 
 1. [Client installation](#1-client-installation)
@@ -87,6 +89,15 @@ Press **F7** in game to open/close the "OpenStarbound HD" panel:
 Settings are saved per launch entry. The panel also shows live AI hits, cache usage, pending queue and per-frame upload cost.
 
 Rendering rules: continuous base terrain gets two Scale2x passes; unmatched textures fall back to per-category procedural upscaling; animation frames follow `frames20.tsv`; world simulation runs at a fixed 60 Hz with render interpolation, so high-refresh displays are not limited by simulation.
+
+### High refresh & performance
+
+- **FPS cap**: the graphics-menu FPS slider (Options → Graphics) spans **30–480** (vanilla cap: 60), default high-refresh mode 144; with vsync on, the display refresh rate still applies. Menus target 60 FPS, minimized windows 30.
+- **Simulation/render split**: world simulation fixed at 60 Hz, rendering interpolated (camera & entities) at the display rate; server, physics step and time scale unchanged. Loading accrues no simulation debt (catch-up steps); teleports no longer reset the clock or drop step counts.
+- **Teleport optimization**: world-layout cache reuses the 3 most recent layouts (refreshing only biomes), local streaming, Lua GC scheduling during world init — iterated over 180+ comparative teleport long-tests.
+- **Planet loading optimization**: orbital-layer texture prefetch (decoded on asset workers while player scripts initialize, up to 24 layers), on-demand terrain, celestial loading & GC scheduling.
+- **Other performance work**: VBO reuse, layout & Lua callback reuse, ordered background saves, GPU upload budget throttling, async texture processing and disk cache.
+- Historical long-test numbers (single machine/scene) are in the README's "Testing status" section — not representative of all hardware.
 
 ## 4. HD pack management
 
@@ -180,7 +191,7 @@ Text-input detail: non-title text fields (chat, search, shop quantity) keep X = 
 
 ## 10. Save compatibility & troubleshooting
 
-- **Vanilla and HD share `storage`**: players, ships, universe and settings are interchangeable. **Never run both clients at once**; do not open a save with a client missing required mods (items can be lost).
+- **Experimental project — back up your saves first** (copy the whole `Starbound/storage` directory). **Vanilla and HD share `storage`**: players, ships, universe and settings are interchangeable. **Never run both clients at once**; do not open a save with a client missing required mods (items can be lost).
 - Crash/black screen at launch: verify the working directory is `winHD`, all 6 DLLs are present, `sbinit.config` relative paths are untouched; check `[Error]` lines in `Starbound/logs/starbound.log`.
 - No HD visuals: confirm `hd-packs` contains paks plus `frames20.tsv`/`inventory.json`; the log should show `HD23 mounted=N`; in the F7 panel check scale is 4×, categories enabled, budget not exhausted.
 - Gamepad unresponsive: confirm ControllerKit loaded (`ControllerKit v1.2` in the log); check whether Steam Input remaps the device; temporary layers should clean up after disconnect/reconnect.
