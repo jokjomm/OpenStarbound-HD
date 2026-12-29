@@ -1,0 +1,4 @@
+27edc1beb2499ceba3ec5a78f62782d27a12a1bd1e4d750f011f9bac70182a0e  OpenStarbound-HD-Client-20261229.zip
+91f4489fb5ee589365fc01cfa26154dcf4f288ceaf57d1134b113b9b9ec17774  OpenStarbound-HD-Tools-20261229.zip
+a24852aa4275d739ff6fd7d1a3d708804a8dfc2dd36b1d2f0770b4c134f61988  OpenStarbound-HD-Localization-20261229.zip
+839c8e1f1250c1e456ce380d266b92c6a1af9490e266bfa432ca9c2e45d8ca85  OpenStarbound-HD-Source-20261229.zip
