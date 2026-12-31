@@ -49,7 +49,7 @@ OpenStarbound-HD 在 [OpenStarbound](https://github.com/OpenStarbound/OpenStarbo
 
 ### 下载
 
-四个发布包在 **[Releases](https://github.com/981011775/OpenStarbound-HD/releases)** 页面下载（最新：[v2026.12.29-r62](https://github.com/981011775/OpenStarbound-HD/releases/tag/v2026.12.29-r62)）：
+四个发布包在 **[Releases](https://github.com/jokjomm/OpenStarbound-HD/releases)** 页面下载（最新：[v2026.12.29-r62](https://github.com/jokjomm/OpenStarbound-HD/releases/tag/v2026.12.29-r62)）：
 
 | 包 | 用途 | 大小 |
 |---|---|---:|
@@ -58,7 +58,9 @@ OpenStarbound-HD 在 [OpenStarbound](https://github.com/OpenStarbound/OpenStarbo
 | `OpenStarbound-HD-Localization-20261229.zip` | 汉化管理器（EXE + 源码 + 词库样例） | 12.3 MB |
 | `OpenStarbound-HD-Source-20261229.zip` | 源码快照（引擎/工具/模组源码，不含 SDK 二进制与模型） | 14.8 MB |
 
-> ⚠️ **高清贴图包（`hd-packs`）不包含在以上任何包中**，将另行发布。客户端没有高清包也能启动（内置回退渲染），但要看到 4× 高清效果必须安装高清包。
+> ⚠️ **高清贴图包（`hd-packs`）我制作了游戏和部分模组高清包，文件较大因此将我制作的高清版包放置于百度网盘链接：https://pan.baidu.com/s/1J3PkLiYK6LTm6mi7Ej6nFA 提取码: OPSB**。
+> packed_HD.7z里是游戏贴图高清包，其他模组与创意工坊同名，高清包放置于Starbound\winHD\hd-packs下。
+> 客户端没有高清包也能启动（内置回退渲染），但要看到 4× 高清效果必须安装高清包。
 > 校验：Release 中的 `SHA256SUMS.txt` 对应四个 ZIP；每个 ZIP 内另有包内文件清单。
 
 ### 快速开始（玩家）
@@ -134,7 +136,7 @@ OpenStarbound-HD builds on [OpenStarbound](https://github.com/OpenStarbound/Open
 
 ### Downloads
 
-Get the four packages from **[Releases](https://github.com/981011775/OpenStarbound-HD/releases)** (latest: [v2026.12.29-r62](https://github.com/981011775/OpenStarbound-HD/releases/tag/v2026.12.29-r62)):
+Get the four packages from **[Releases](https://github.com/jokjomm/OpenStarbound-HD/releases)** (latest: [v2026.12.29-r62](https://github.com/jokjomm/OpenStarbound-HD/releases/tag/v2026.12.29-r62)):
 
 | Package | Purpose | Size |
 |---|---|---:|
